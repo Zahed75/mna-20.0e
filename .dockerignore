@@ -1,5 +1,7 @@
 .git
 .env
+config/odoo.conf
+odoo.prod.conf
 env/
 doc/
 setup/
@@ -8,3 +10,11 @@ setup/
 odoo.egg-info/
 .DS_Store
 *.log
+backups/
+*.dump
+*.sql
+*.tar.gz
+*.zip
+.idea/
+.vscode/
+docs/source_documents/

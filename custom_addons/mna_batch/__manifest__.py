@@ -1,0 +1,27 @@
+{
+    'name': 'MNA Batch',
+    'version': '1.0.0',
+    'category': 'MNA',
+    'sequence': 20,
+    'summary': 'MNA purchase-order-driven batch/lot generation, GRN, and barcode labels.',
+    'depends': [
+        'mna_base',
+        'stock',
+        'purchase_stock',
+        'stock_barcode',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/mna_batch_sequence.xml',
+        'views/stock_lot_views.xml',
+        'views/purchase_order_views.xml',
+        'views/mna_batch_sequence_views.xml',
+        'reports/report_batch_label.xml',
+        'reports/mna_batch_label_report.xml',
+    ],
+    'demo': [],
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_mna_audit_log_tree" model="ir.ui.view">
+        <field name="name">mna.audit.log.tree</field>
+        <field name="model">mna.audit.log</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="timestamp"/>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="action"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mna_audit_log_form" model="ir.ui.view">
+        <field name="name">mna.audit.log.form</field>
+        <field name="model">mna.audit.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="res_model"/>
+                        <field name="res_id"/>
+                        <field name="action"/>
+                        <field name="user_id"/>
+                        <field name="timestamp"/>
+                        <field name="ip_address"/>
+                        <field name="old_values"/>
+                        <field name="new_values"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mna_audit_log" model="ir.actions.act_window">
+        <field name="name">Audit Logs</field>
+        <field name="res_model">mna.audit.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_mna_audit_log" name="Audit Logs" parent="menu_mna_root" action="action_mna_audit_log" sequence="40"/>
+</odoo>

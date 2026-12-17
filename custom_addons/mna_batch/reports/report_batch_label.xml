@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_mna_batch_label_document">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="lot">
+                    <div class="row mb-2">
+                        <div class="col-12 text-center">
+                            <h4 t-esc="lot.product_id.display_name"/>
+                            <div style="font-size: 18px; font-weight: bold;" t-esc="lot.name"/>
+                            <div t-if="lot.mna_batch_barcode">
+                                <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=' + lot.mna_batch_barcode + '&amp;width=300&amp;height=80'" style="max-width: 100%;"/>
+                            </div>
+                            <div>Vendor: <span t-esc="lot.mna_vendor_id.name or '-'"/></div>
+                            <div>Date: <span t-esc="lot.mna_batch_date"/></div>
+                            <div>Qty: <span t-esc="lot.mna_qty_available"/> <span t-esc="lot.product_id.uom_id.name"/></div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

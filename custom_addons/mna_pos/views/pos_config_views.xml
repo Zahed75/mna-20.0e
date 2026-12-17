@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="pos_config_form_mna" model="ir.ui.view">
+        <field name="name">pos.config.form.mna</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <h2>MNA POS Settings</h2>
+                <group>
+                    <field name="mna_scan_lot_required"/>
+                    <field name="mna_block_depleted"/>
+                    <field name="mna_require_approved_customer"/>
+                    <field name="mna_credit_mode"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

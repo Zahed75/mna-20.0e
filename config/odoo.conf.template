@@ -1,0 +1,52 @@
+[options]
+; ============================================================
+; MNA Odoo 20 production/staging configuration template.
+; Copy this file to config/odoo.conf and fill in secrets.
+; config/odoo.conf is gitignored — never commit it.
+; ============================================================
+
+; --- Module paths (container paths) ---
+addons_path = /opt/odoo/odoo/addons,/opt/odoo/custom_addons
+data_dir = /var/lib/odoo
+
+; --- Database ---
+db_host = db
+db_port = 5432
+db_user = odoo
+; MUST match POSTGRES_PASSWORD in .env
+db_password = CHANGE_ME
+
+; --- Database selection ---
+; Set db_name to the target database and hide the DB manager UI.
+; Create databases via CLI inside the container only.
+db_name = mna_demo
+list_db = False
+
+; --- Master password for DB management (CLI only) ---
+admin_passwd = CHANGE_ME_STRONG_MASTER_PASSWORD
+
+; --- HTTP / reverse proxy ---
+http_interface = 0.0.0.0
+http_port = 8069
+gevent_port = 8072
+proxy_mode = True
+
+; --- Performance / safety limits ---
+; Adjust workers to available RAM. Each worker ~ 1 GB peak.
+workers = 2
+max_cron_threads = 1
+limit_memory_hard = 2684354560
+limit_memory_soft = 2147483648
+limit_time_cpu = 600
+limit_time_real = 1200
+limit_request = 8192
+
+; --- Logging ---
+log_level = info
+; No logfile: let Docker capture stdout/stderr.
+
+; --- Email (demo: leave empty to disable outgoing) ---
+smtp_server =
+smtp_port = 587
+smtp_user =
+smtp_password =

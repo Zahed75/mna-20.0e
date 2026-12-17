@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_partner_form_mna" model="ir.ui.view">
+        <field name="name">res.partner.form.mna</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <field name="mna_kyc_status" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page string="MNA" name="mna">
+                    <group>
+                        <group string="Supplier">
+                            <field name="mna_vendor_code"/>
+                            <field name="mna_is_approved_supplier"/>
+                        </group>
+                        <group string="Customer KYC">
+                            <field name="mna_trade_license_number"/>
+                            <field name="mna_trade_license_expiry"/>
+                            <field name="mna_vat_trn"/>
+                            <field name="mna_credit_limit"/>
+                            <field name="mna_credit_block_stage"/>
+                            <field name="mna_credit_exposure"/>
+                            <field name="mna_available_credit"/>
+                            <field name="mna_is_pos_eligible"/>
+                        </group>
+                    </group>
+                    <button name="action_open_kyc_documents" type="object" string="KYC Documents" class="oe_highlight"/>
+                    <button name="action_check_duplicates" type="object" string="Check Duplicates"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

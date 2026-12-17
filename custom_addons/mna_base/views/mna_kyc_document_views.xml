@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_mna_kyc_document_tree" model="ir.ui.view">
+        <field name="name">mna.kyc.document.tree</field>
+        <field name="model">mna.kyc.document</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="document_type"/>
+                <field name="state"/>
+                <field name="expiry_date"/>
+                <field name="reviewer_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mna_kyc_document_form" model="ir.ui.view">
+        <field name="name">mna.kyc.document.form</field>
+        <field name="model">mna.kyc.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_approve" string="Approve" type="object" invisible="state not in ('submitted', 'suspended')" class="oe_highlight"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="state not in ('submitted', 'approved')"/>
+                    <button name="action_suspend" string="Suspend" type="object" invisible="state != 'approved'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="document_type"/>
+                            <field name="attachment_id"/>
+                        </group>
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="reviewer_id"/>
+                            <field name="review_date"/>
+                            <field name="review_note"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mna_kyc_document" model="ir.actions.act_window">
+        <field name="name">KYC Documents</field>
+        <field name="res_model">mna.kyc.document</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_mna_root" name="MNA" sequence="50"/>
+    <menuitem id="menu_mna_kyc" name="KYC" parent="menu_mna_root" sequence="10"/>
+    <menuitem id="menu_mna_kyc_document" name="Documents" parent="menu_mna_kyc" action="action_mna_kyc_document" sequence="10"/>
+</odoo>

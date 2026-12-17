@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="purchase_order_form_mna" model="ir.ui.view">
+        <field name="name">purchase.order.form.mna</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="date_order" position="after">
+                <field name="mna_purchase_type"/>
+            </field>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']" position="after">
+                <field name="mna_lot_id" readonly="1"/>
+                <field name="mna_batch_required" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

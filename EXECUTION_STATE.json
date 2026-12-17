@@ -1,0 +1,49 @@
+{
+  "project": "mna-odoo-erp",
+  "odoo_version": "20.0.0",
+  "edition": "Enterprise",
+  "session_date": "2026-12-17",
+  "branch": "main",
+  "commit": "TBD",
+  "batches_completed": ["B00", "B01", "B03", "B04", "B07", "B08"],
+  "batches_in_progress": [],
+  "batches_pending": ["B02", "B05", "B06", "B09", "B10", "B11", "B12", "B13", "B14"],
+  "modules_installed": [],
+  "modules_draft": [
+    "mna_base",
+    "mna_batch",
+    "mna_pos",
+    "mna_sales_sourcing"
+  ],
+  "modules_shell": [
+    "mna_costing",
+    "mna_daybook",
+    "mna_uae_docs"
+  ],
+  "databases": {
+    "production": "mna_production",
+    "demo": "mna_demo",
+    "staging": "mna_staging"
+  },
+  "deployment": {
+    "production_url": "https://mna.syscomatic.io",
+    "demo_url": null,
+    "status": "INFRASTRUCTURE_DEPLOYED",
+    "docker_image": null,
+    "container_health": "UNKNOWN"
+  },
+  "blockers": [
+    "SSH to mna.syscomatic.io unreachable from this environment",
+    "No Docker daemon available locally",
+    "Local Python 3.15.2 outside Odoo 20 supported range",
+    "Enterprise source present in public GitHub repository"
+  ],
+  "test_results": {
+    "unit_tests": 6,
+    "unit_tests_passed": 0,
+    "browser_tests": 0,
+    "browser_tests_passed": 0,
+    "backup_restore_test": "NOT_RUN"
+  },
+  "last_updated": "2026-12-17T18:00:00+06:00"
+}

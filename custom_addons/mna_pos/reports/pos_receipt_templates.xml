@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_mna_pos_receipt" inherit_id="point_of_sale.report_receipt">
+        <xpath expr="//div[hasclass('pos-receipt')]/div[1]" position="after">
+            <t t-if="o.mna_is_credit_sale">
+                <div style="font-weight: bold; text-align: center;">CREDIT SALE</div>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-receipt-order-lines')]" position="inside">
+            <t t-foreach="o.lines" t-as="line">
+                <t t-if="line.mna_lot_id">
+                    <div style="font-size: 80%; padding-left: 1em;">
+                        Batch: <span t-esc="line.mna_lot_id.name"/>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>

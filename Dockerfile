@@ -1,5 +1,6 @@
 FROM python:3.12-slim-bookworm
 
+ARG ODOO_UID=1000
 ENV ODOO_HOME=/opt/odoo \
     ODOO_DATA=/var/lib/odoo \
     DEBIAN_FRONTEND=noninteractive
@@ -32,9 +33,9 @@ RUN curl -sSL -o /tmp/wkhtmltox.deb https://github.com/wkhtmltopdf/packaging/rel
 # Create the odoo user BEFORE copying the source tree, so ownership can be
 # applied by COPY --chown below. A `chown -R` over the ~2.2 GB source tree
 # takes 15+ minutes on slow disks — this is what made builds hang.
-RUN useradd --create-home --home-dir $ODOO_DATA --uid 1000 --shell /bin/bash odoo \
-    && mkdir -p $ODOO_DATA \
-    && chown -R odoo:odoo $ODOO_DATA
+RUN useradd --create-home --home-dir $ODOO_DATA --uid ${ODOO_UID} --shell /bin/bash odoo \
+    && mkdir -p $ODOO_DATA /etc/odoo \
+    && chown -R odoo:odoo $ODOO_DATA /etc/odoo
 
 # Standalone launcher: in prefork mode Odoo re-execs sys.argv[0] to spawn the
 # gevent/websocket worker, which breaks when started via `python3 -m odoo`
@@ -49,12 +50,23 @@ WORKDIR $ODOO_HOME
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the Odoo source and the production config (with ownership set inline)
+# Copy the Odoo source and custom addons (with ownership set inline)
 COPY --chown=odoo:odoo . .
-COPY --chown=odoo:odoo odoo.prod.conf /etc/odoo/odoo.conf
+
+# Remove study-only module that blocks Odoo publisher warranty pings.
+# A licensed production instance must phone home; keeping this module would
+# eventually cause the database to be blocked by Odoo.
+RUN rm -rf /opt/odoo/custom_addons/db_expiry_guard
+
+# The real production config is mounted at runtime from ./config/odoo.conf.
+# Do not bake secrets into the image. Use a small entrypoint to fail fast
+# if the operator forgot to mount the config file.
+COPY --chown=odoo:odoo scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 USER odoo
 VOLUME ["$ODOO_DATA"]
 EXPOSE 8069 8072
 
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["odoo-server", "-c", "/etc/odoo/odoo.conf"]

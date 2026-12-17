@@ -1,0 +1,23 @@
+{
+    'name': 'MNA Base',
+    'version': '1.0.0',
+    'category': 'MNA',
+    'sequence': 10,
+    'summary': 'MNA foundation: security, KYC, partner controls, cancellation and audit logs.',
+    'depends': ['base', 'contacts', 'mail'],
+    'data': [
+        'security/mna_security.xml',
+        'security/ir.model.access.csv',
+        'data/mna_kyc_sequence.xml',
+        'views/res_partner_views.xml',
+        'views/mna_kyc_document_views.xml',
+        'views/mna_cancel_reason_views.xml',
+        'views/mna_audit_log_views.xml',
+        'wizards/mna_partner_duplicate_wizard_views.xml',
+    ],
+    'demo': [],
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

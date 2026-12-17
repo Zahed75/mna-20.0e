@@ -1,0 +1,95 @@
+# MNA Odoo 20 reverse proxy configuration for aaPanel Nginx
+# Place in /www/server/panel/vhost/nginx/mna.syscomatic.conf
+# Run `nginx -t` and reload Nginx after any change.
+
+upstream mna_odoo_http {
+    server 127.0.0.1:${ODOO_HTTP_PORT:-8071};
+}
+
+upstream mna_odoo_longpoll {
+    server 127.0.0.1:${ODOO_LONGPOLL_PORT:-8073};
+}
+
+# Redirect HTTP to HTTPS
+server {
+    listen 80;
+    server_name ${MNA_HOST:-mna.syscomatic.io} ${MNA_DEMO_HOST:-demo.mna.syscomatic.io};
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name ${MNA_HOST:-mna.syscomatic.io};
+
+    # SSL certificates managed by aaPanel / Let's Encrypt
+    ssl_certificate /www/server/panel/vhost/cert/${MNA_HOST:-mna.syscomatic.io}/fullchain.pem;
+    ssl_certificate_key /www/server/panel/vhost/cert/${MNA_HOST:-mna.syscomatic.io}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+
+    client_max_body_size 512M;
+    proxy_read_timeout 1200s;
+    proxy_connect_timeout 600s;
+    proxy_send_timeout 600s;
+
+    # Security: block database management endpoints from public
+    location ~ ^/(web/database/|web/dbmanager|_db) {
+        deny all;
+        return 403;
+    }
+
+    # Longpolling / bus (WebSocket) endpoint
+    location /longpolling/ {
+        proxy_pass http://mna_odoo_longpoll/longpolling/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+    }
+
+    # WebSocket support for Odoo bus
+    location /websocket {
+        proxy_pass http://mna_odoo_longpoll/websocket;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Main Odoo application
+    location / {
+        proxy_pass http://mna_odoo_http;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+    }
+
+    # Static asset caching (safe for Odoo static files)
+    location ~* /web/static/ {
+        proxy_pass http://mna_odoo_http;
+        proxy_cache_valid 200 90d;
+        proxy_buffering on;
+        expires 90d;
+        add_header Cache-Control "public, immutable";
+    }
+}
+
+# Optional demo host (requires DNS + SSL cert)
+# server {
+#     listen 443 ssl http2;
+#     server_name demo.mna.syscomatic.io;
+#     # ... same proxy config, pointing at the demo Odoo instance or dbfilter ...
+# }

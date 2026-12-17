@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_pos_pos_form_mna" model="ir.ui.view">
+        <field name="name">pos.order.form.mna</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="mna_exposure_at_sale"/>
+                <field name="mna_credit_override_id"/>
+                <field name="mna_is_credit_sale"/>
+            </field>
+            <xpath expr="//field[@name='lines']/tree/field[@name='full_product_name']" position="after">
+                <field name="mna_lot_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
