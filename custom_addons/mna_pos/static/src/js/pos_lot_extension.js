@@ -53,7 +53,9 @@ patch(Orderline.prototype, {
 
 patch(ProductScreen.prototype, {
     async _barcodeProductAction(code) {
+        console.log("MNA _barcodeProductAction", code);
         const lot = this._mnaFindLotByBarcode(code.base_code);
+        console.log("MNA lot found", lot);
         if (lot) {
             const product = lot.product_id;
             if (!product) {
@@ -61,6 +63,7 @@ patch(ProductScreen.prototype, {
                 return;
             }
             if (!(await this.pos.canAddProductToCurrentOrder(product.product_tmpl_id))) {
+                console.log("MNA cannot add product");
                 return;
             }
             const line = await this.pos.addLineToCurrentOrder(
@@ -68,6 +71,7 @@ patch(ProductScreen.prototype, {
                 { code },
                 product.needToConfigure()
             );
+            console.log("MNA line", line);
             if (line) {
                 line.setMnaLot(lot);
                 this.showOptionalProductPopupIfNeeded(product);
