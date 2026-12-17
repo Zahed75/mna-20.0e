@@ -12,6 +12,9 @@ fi
 
 COMPOSE_FILE="docker-compose.${ENV}.yml"
 
+ODOO_DATA_DIR=$(grep -E '^data_dir' config/odoo.conf | awk -F'=' '{print $2}' | tr -d ' ')
+FILESTORE_DIR="${ODOO_DATA_DIR}/filestore"
+
 echo "=== Restore $TARGET_DB from $BACKUP_DIR ==="
 
 echo "--- Creating target database ---"
@@ -22,8 +25,10 @@ echo "--- Restoring database ---"
 docker compose -f "$COMPOSE_FILE" exec -T db pg_restore -U odoo -d "$TARGET_DB" < "$BACKUP_DIR/db.dump"
 
 echo "--- Restoring filestore ---"
-docker compose -f "$COMPOSE_FILE" exec -T odoo mkdir -p /tmp/mna-restore
-docker compose -f "$COMPOSE_FILE" cp - "$BACKUP_DIR/filestore.tar.gz" odoo:/tmp/mna-restore/filestore.tar.gz
-docker compose -f "$COMPOSE_FILE" exec -T odoo tar xzf /tmp/mna-restore/filestore.tar.gz -C /var/lib/odoo/filestore/ || true
+docker compose -f "$COMPOSE_FILE" exec -T odoo mkdir -p "$FILESTORE_DIR"
+docker compose -f "$COMPOSE_FILE" cp "$BACKUP_DIR/filestore.tar.gz" "odoo:/tmp/mna-restore-filestore.tar.gz"
+# The archive contains /var/lib/odoo/filestore/<source_db>/... ; strip 3 levels to get <source_db>/
+SOURCE_DB=$(docker compose -f "$COMPOSE_FILE" exec -T odoo tar tzf /tmp/mna-restore-filestore.tar.gz | head -1 | tr '/' ' ' | awk '{print $4}')
+docker compose -f "$COMPOSE_FILE" exec -T odoo bash -c "cd $FILESTORE_DIR && rm -rf $TARGET_DB && tar xzf /tmp/mna-restore-filestore.tar.gz --strip-components=3 && mv $SOURCE_DB $TARGET_DB"
 
 echo "Restore complete. Set db_name=$TARGET_DB in config/odoo.conf or use dbfilter to access it."
