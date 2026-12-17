@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_whatsapp_event_user,ag.whatsapp.event manager,ag.whatsapp.event,account.group_account_manager,crud,
+access_whatsapp_template_user,ag.whatsapp.template manager,ag.whatsapp.template,account.group_account_manager,crud,
+access_whatsapp_template_button_manager,ag.whatsapp.template.button manager,ag.whatsapp.template.button,account.group_account_manager,crud,
+access_whatsapp_config_manager,ag.whatsapp.config manager,ag.whatsapp.config,account.group_account_manager,crud,
+access_whatsapp_product_share_manager,ag.whatsapp.product.share manager,ag.whatsapp.product.share,account.group_account_manager,crud,

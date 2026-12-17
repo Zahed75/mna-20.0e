@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_template_view_list" model="ir.ui.view">
+        <field name="name">ag.whatsapp.template.list</field>
+        <field name="model">ag.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Templates">
+                <header>
+                    <button name="action_sync_from_meta" type="object" string="Synchronize" display="always"/>
+                    <button name="action_submit_to_meta" type="object" string="Submit to Meta"/>
+                </header>
+                <field name="name"/>
+                <field name="status" widget="badge" decoration-success="status == 'APPROVED'"
+                       decoration-warning="status == 'PENDING'" decoration-danger="status == 'REJECTED'"
+                       decoration-info="status == 'DRAFT'"/>
+                <field name="category"/>
+                <field name="language"/>
+                <field name="body_text"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="whatsapp_template_view_search" model="ir.ui.view">
+        <field name="name">ag.whatsapp.template.search</field>
+        <field name="model">ag.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Templates">
+                <field name="name"/>
+                <field name="body_text"/>
+                <filter name="marketing" string="Marketing" domain="[('category', '=', 'MARKETING')]"/>
+                <filter name="utility" string="Utility" domain="[('category', '=', 'UTILITY')]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('status', '=', 'DRAFT')]"/>
+                <filter name="pending" string="Pending" domain="[('status', '=', 'PENDING')]"/>
+                <filter name="approved" string="Approved" domain="[('status', '=', 'APPROVED')]"/>
+                <filter name="rejected" string="Rejected" domain="[('status', '=', 'REJECTED')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="whatsapp_template_view_form" model="ir.ui.view">
+        <field name="name">ag.whatsapp.template.form</field>
+        <field name="model">ag.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Template">
+                <header>
+                    <button name="action_submit_to_meta" type="object" string="Submit to Meta"
+                            class="btn-primary" invisible="status == 'PENDING' or has_unsupported_parts"/>
+                    <field name="status" widget="badge" decoration-success="status == 'APPROVED'"
+                           decoration-warning="status == 'PENDING'" decoration-danger="status == 'REJECTED'"
+                           decoration-info="status == 'DRAFT'"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not has_unsupported_parts">
+                        This template has parts VexaWP cannot edit. Change it in WhatsApp Manager.
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not rejected_reason">
+                        Rejected by Meta: <field name="rejected_reason" class="oe_inline"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" readonly="wa_template_id"/>
+                            <field name="category" readonly="status == 'PENDING'"/>
+                            <field name="language" readonly="wa_template_id"/>
+                        </group>
+                        <group>
+                            <field name="wa_template_id" invisible="not wa_template_id"/>
+                            <field name="has_unsupported_parts" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="MESSAGE">
+                        <field name="header_type" readonly="status == 'PENDING'"/>
+                        <field name="header_text" invisible="header_type != 'text'"
+                               required="header_type == 'text'" readonly="status == 'PENDING'"/>
+                        <field name="header_sample" filename="header_sample_name"
+                               invisible="header_type not in ('document', 'image', 'video')"
+                               readonly="status == 'PENDING'"/>
+                        <field name="header_sample_name" invisible="1"/>
+                        <field name="body_text" readonly="status == 'PENDING'"
+                               placeholder="Hi {{1}}, thank you for contacting us about {{2}}."/>
+                        <field name="body_example" readonly="status == 'PENDING'"
+                               placeholder="One sample value per line"/>
+                        <field name="footer_text" readonly="status == 'PENDING'"/>
+                    </group>
+                    <group string="BUTTONS">
+                        <field name="button_ids" nolabel="1" colspan="2" readonly="status == 'PENDING'">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="button_type"/>
+                                <field name="text"/>
+                                <field name="url" readonly="button_type != 'URL'"/>
+                                <field name="phone_number" readonly="button_type != 'PHONE_NUMBER'"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_whatsapp_templates" model="ir.actions.act_window">
+        <field name="name">Templates</field>
+        <field name="res_model">ag.whatsapp.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
+
+    <!-- Top-level app menu -->
+    <menuitem id="menu_whatsapp_root" name="VexaWP" sequence="30"
+               web_icon="ag_whatsapp_api,static/description/icon.png"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_whatsapp_configuration" name="Configuration"
+              parent="menu_whatsapp_root" action="action_whatsapp_config" sequence="10"/>
+    <menuitem id="menu_whatsapp_templates" name="Templates"
+              parent="menu_whatsapp_root" action="whatsapp.whatsapp_template_action" sequence="20"/>
+</odoo>

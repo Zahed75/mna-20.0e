@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Payment list: WhatsApp receipt share for customer payments -->
+    <record id="view_account_payment_tree_whatsapp" model="ir.ui.view">
+        <field name="name">account.payment.tree.whatsapp</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="action_share_whatsapp" type="object" string="Share Receipt via WhatsApp"
+                        groups="account.group_account_invoice"
+                        invisible="context.get('default_payment_type') != 'inbound'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Payment form: WhatsApp receipt share button -->
+    <record id="view_account_payment_form_whatsapp" model="ir.ui.view">
+        <field name="name">account.payment.form.whatsapp</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="before">
+                <button name="action_share_whatsapp" type="object" string="Share Receipt via WhatsApp"
+                        groups="account.group_account_invoice"
+                        invisible="payment_type != 'inbound' or state not in ('paid', 'reconciled')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

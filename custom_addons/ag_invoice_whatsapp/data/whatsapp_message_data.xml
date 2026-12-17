@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Message templates. Placeholders:
+         invoice: {partner} {number} {amount} {due_date} {payment_link} {company}
+         payment: {partner} {amount} {payment_date} {invoices} {company} -->
+    <record id="config_whatsapp_invoice_message" model="ir.config_parameter">
+        <field name="key">ag_invoice_whatsapp.invoice_message</field>
+        <field name="value">Dear {partner},
+
+Please find invoice {number} for a total of {amount}, due on {due_date}.
+You can pay online here: {payment_link}
+
+Thank you,
+{company}</field>
+    </record>
+    <record id="config_whatsapp_payment_message" model="ir.config_parameter">
+        <field name="key">ag_invoice_whatsapp.payment_message</field>
+        <field name="value">Dear {partner},
+
+Thank you for your payment of {amount} received on {payment_date} for {invoices}.
+
+Thank you,
+{company}</field>
+    </record>
+</odoo>

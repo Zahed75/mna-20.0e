@@ -1,0 +1,10 @@
+.git
+.env
+env/
+doc/
+setup/
+**/__pycache__/
+**/*.pyc
+odoo.egg-info/
+.DS_Store
+*.log

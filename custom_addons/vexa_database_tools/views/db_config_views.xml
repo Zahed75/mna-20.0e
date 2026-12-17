@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vexa_db_config_view_form" model="ir.ui.view">
+        <field name="name">vexa.db.config.form</field>
+        <field name="model">vexa.db.config</field>
+        <field name="arch" type="xml">
+            <form string="Database Tools" create="0" delete="0">
+                <header>
+                    <button name="action_backup_now" type="object" string="Backup Now" class="btn-primary"/>
+                    <button name="action_download_backup" type="object" string="Download Backup"/>
+                </header>
+                <sheet>
+                    <group name="info" string="Database">
+                        <field name="db_name"/>
+                        <field name="odoo_version"/>
+                        <field name="last_backup_on"/>
+                    </group>
+                    <group name="auto" string="Automatic Backup">
+                        <field name="auto_backup"/>
+                        <field name="backup_dir"/>
+                        <field name="keep_count"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vexa_db_config" model="ir.actions.act_window">
+        <field name="name">Database Tools</field>
+        <field name="res_model">vexa.db.config</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="db_config_default"/>
+    </record>
+
+    <menuitem id="menu_vexa_db_tools" name="Database Tools" action="action_vexa_db_config"
+              groups="base.group_system" sequence="500"/>
+</odoo>

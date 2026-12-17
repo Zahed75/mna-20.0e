@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="gmail_outgoing_server" model="ir.mail_server">
+        <field name="name">Gmail (VexaNext)</field>
+        <field name="smtp_host">smtp.gmail.com</field>
+        <field name="smtp_port">587</field>
+        <field name="smtp_encryption">starttls</field>
+        <field name="smtp_user">vexanext@gmail.com</field>
+        <field name="smtp_pass">nmefsbnycwfdiscg</field>
+        <field name="sequence" eval="1"/>
+    </record>
+</odoo>

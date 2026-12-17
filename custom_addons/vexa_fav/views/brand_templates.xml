@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tab title + favicon on every page (backend, login, portal) -->
+    <template id="layout_brand" inherit_id="web.layout">
+        <xpath expr="//head/title" position="replace">
+            <title>VexaNext</title>
+        </xpath>
+        <xpath expr="//head/link[@rel='shortcut icon']" position="replace">
+            <link type="image/png" rel="shortcut icon" href="/vexa_fav/static/src/img/favicon.png"/>
+        </xpath>
+    </template>
+
+    <!-- Login page: og:site_name -->
+    <template id="login_og_brand" inherit_id="web.login">
+        <xpath expr="//meta[@property='og:site_name']" position="attributes">
+            <attribute name="content">VexaNext</attribute>
+        </xpath>
+    </template>
+
+    <!-- Login page footer -->
+    <template id="login_footer_brand" inherit_id="web.login_layout">
+        <xpath expr="//a[contains(@href,'www.odoo.com')]" position="replace">
+            <a href="https://vexanext.com" target="_blank">Powered by <span>VexaNext</span></a>
+        </xpath>
+    </template>
+
+    <!-- Generic brand promotion message (used across portal pages) -->
+    <template id="brand_promotion_brand" inherit_id="web.brand_promotion_message">
+        <xpath expr="//a[contains(@t-attf-href,'www.odoo.com')]" position="replace">
+            <a target="_blank" href="https://vexanext.com">VexaNext</a>
+        </xpath>
+    </template>
+
+    <!-- Portal document sidebar footer -->
+    <template id="portal_sidebar_brand" inherit_id="portal.portal_record_sidebar">
+        <xpath expr="//a[contains(@href,'www.odoo.com')]" position="replace">
+            <a target="_blank" href="https://vexanext.com" title="VexaNext">VexaNext</a>
+        </xpath>
+    </template>
+</odoo>

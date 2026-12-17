@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="db_config_default" model="vexa.db.config">
+        <field name="backup_dir">/var/lib/odoo/backups</field>
+        <field name="keep_count">7</field>
+    </record>
+
+    <record id="ir_cron_db_auto_backup" model="ir.cron">
+        <field name="name">VexaNext Database Tools: daily backup</field>
+        <field name="model_id" ref="model_vexa_db_config"/>
+        <field name="state">code</field>
+        <field name="code">model.search([]).action_backup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

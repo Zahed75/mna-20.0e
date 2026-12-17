@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Invoice list: force-visible payment status column + row decorations -->
+    <record id="view_invoice_tree_whatsapp" model="ir.ui.view">
+        <field name="name">account.invoice.list.whatsapp</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">state == 'posted' and payment_state == 'not_paid'</attribute>
+                <attribute name="decoration-warning">state == 'posted' and payment_state == 'partial'</attribute>
+                <attribute name="decoration-success">payment_state in ('in_payment', 'paid')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="payment_state" string="Payment Status"
+                       widget="badge"
+                       decoration-danger="payment_state == 'not_paid'"
+                       decoration-warning="payment_state == 'partial'"
+                       decoration-success="payment_state in ('in_payment', 'paid')"
+                       decoration-muted="payment_state in ('reversed', 'invoicing_legacy')"/>
+            </xpath>
+            <xpath expr="//list/header" position="inside">
+                <button name="action_share_whatsapp" type="object" string="Share via WhatsApp"
+                        groups="account.group_account_invoice"
+                        invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Invoice form: WhatsApp share button in the header -->
+    <record id="view_move_form_whatsapp" model="ir.ui.view">
+        <field name="name">account.move.form.whatsapp</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='account_invoice_payment_btn']" position="before">
+                <button name="action_share_whatsapp" type="object" string="Share via WhatsApp"
+                        groups="account.group_account_invoice"
+                        invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt') or state != 'posted'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

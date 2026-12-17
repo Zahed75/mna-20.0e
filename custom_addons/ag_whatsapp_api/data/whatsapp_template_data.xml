@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Utility -->
+    <record id="template_invoice_ready" model="ag.whatsapp.template">
+        <field name="name">invoice_ready</field>
+        <field name="category">UTILITY</field>
+        <field name="header_type">document</field>
+        <field name="header_sample" type="bytes" file="ag_whatsapp_api/static/samples/sample_invoice.pdf"/>
+        <field name="header_sample_name">sample_invoice.pdf</field>
+        <field name="body_text">Hello, your invoice {{1}} from VexaNext is attached.
+Please reply here if you have any questions.</field>
+        <field name="body_example">INV/2026/00123</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+
+    <record id="template_payment_reminder" model="ag.whatsapp.template">
+        <field name="name">payment_reminder</field>
+        <field name="category">UTILITY</field>
+        <field name="header_type">text</field>
+        <field name="header_text">Payment reminder</field>
+        <field name="body_text">Hi {{1}}, this is a reminder that invoice {{2}} for {{3}} is due on {{4}}.
+If you have already paid, please ignore this message. Reply here if you need any help.</field>
+        <field name="body_example">Rahim
+INV/2026/00123
+BDT 25,000
+15 November 2026</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+
+    <record id="template_consultation_reminder" model="ag.whatsapp.template">
+        <field name="name">consultation_reminder</field>
+        <field name="category">UTILITY</field>
+        <field name="header_type">text</field>
+        <field name="header_text">Consultation reminder</field>
+        <field name="body_text">Hi {{1}}, this is a reminder of your VexaNext consultation on {{2}}.
+Reply here if you need to change the time.</field>
+        <field name="body_example">Rahim
+15 November 2026 at 3:00 PM</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+
+    <record id="template_proposal_follow_up" model="ag.whatsapp.template">
+        <field name="name">proposal_follow_up</field>
+        <field name="category">UTILITY</field>
+        <field name="body_text">Hi {{1}}, we sent you our proposal for {{2}} on {{3}}.
+Please reply here with any questions or changes you would like.</field>
+        <field name="body_example">Rahim
+Odoo ERP implementation
+10 November 2026</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+
+    <!-- Marketing -->
+    <record id="template_odoo_erp_consultation" model="ag.whatsapp.template">
+        <field name="name">odoo_erp_consultation</field>
+        <field name="category">MARKETING</field>
+        <field name="header_type">text</field>
+        <field name="header_text">Run your business on Odoo ERP</field>
+        <field name="body_text">Hi {{1}}, VexaNext implements Odoo ERP for growing businesses, from sales and inventory to accounting and HR.
+Book a free 45-minute consultation and we will map out what your company needs.</field>
+        <field name="body_example">Rahim</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+    <record id="button_odoo_erp_book" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_odoo_erp_consultation"/>
+        <field name="sequence">10</field>
+        <field name="button_type">URL</field>
+        <field name="text">Book consultation</field>
+        <field name="url">https://calendly.com/zahed-hasan-rabbi/free-45-minute-consultation</field>
+    </record>
+    <record id="button_odoo_erp_stop" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_odoo_erp_consultation"/>
+        <field name="sequence">20</field>
+        <field name="text">Stop promotions</field>
+    </record>
+
+    <record id="template_school_erp_intro" model="ag.whatsapp.template">
+        <field name="name">school_erp_intro</field>
+        <field name="category">MARKETING</field>
+        <field name="header_type">text</field>
+        <field name="header_text">School management on Odoo</field>
+        <field name="body_text">Hi {{1}}, VexaNext builds school management systems on Odoo for admissions, fees, attendance and results.
+Take a look at how it works and tell us about your institution.</field>
+        <field name="body_example">Rahim</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+    <record id="button_school_erp_view" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_school_erp_intro"/>
+        <field name="sequence">10</field>
+        <field name="button_type">URL</field>
+        <field name="text">See School ERP</field>
+        <field name="url">https://vexanext.com/school-management-erp/</field>
+    </record>
+    <record id="button_school_erp_stop" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_school_erp_intro"/>
+        <field name="sequence">20</field>
+        <field name="text">Stop promotions</field>
+    </record>
+
+    <record id="template_odoo_training_intro" model="ag.whatsapp.template">
+        <field name="name">odoo_training_intro</field>
+        <field name="category">MARKETING</field>
+        <field name="header_type">text</field>
+        <field name="header_text">Odoo training for your team</field>
+        <field name="body_text">Hi {{1}}, VexaNext runs practical Odoo training so your team can use the system confidently every day.
+See the training details and ask us anything here on WhatsApp.</field>
+        <field name="body_example">Rahim</field>
+        <field name="footer_text">VexaNext · vexanext.com</field>
+    </record>
+    <record id="button_training_view" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_odoo_training_intro"/>
+        <field name="sequence">10</field>
+        <field name="button_type">URL</field>
+        <field name="text">See training</field>
+        <field name="url">https://vexanext.com/training/</field>
+    </record>
+    <record id="button_training_stop" model="ag.whatsapp.template.button">
+        <field name="template_id" ref="template_odoo_training_intro"/>
+        <field name="sequence">20</field>
+        <field name="text">Stop promotions</field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example pattern)}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    build: .
+    image: odoo-20e-custom:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Host 8069 is taken by another ERP — publish on 8071/8073 instead.
+      # nginx proxies to 127.0.0.1:8071 (http) and 127.0.0.1:8073 (websocket)
+      - "8071:8069"
+      - "8073:8072"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      # Live-mount your modules so edits don't need an image rebuild
+      - ./custom_addons:/opt/odoo/custom_addons
+
+volumes:
+  odoo-data:
+  pg-data:

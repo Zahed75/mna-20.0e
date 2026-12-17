@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Composer" t-inherit-mode="extension">
+        <xpath expr="//textarea[hasclass('o-mail-Composer-input')]" position="attributes">
+            <attribute name="t-att-readOnly">(!this.state.active and !this.isProductOfferOnly) or this.props.composer.restoredFromFullComposer</attribute>
+        </xpath>
+    </t>
+</templates>

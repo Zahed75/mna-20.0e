@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.vexanext.mail</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[contains(@name, 'general')]" position="inside">
+                <block title="VexaNext Gmail SMTP" name="vexanext_smtp_settings">
+                    <setting string="Gmail Address" help="Gmail account that sends all outgoing mail.">
+                        <field name="vexanext_smtp_user"/>
+                    </setting>
+                    <setting string="App Password" help="Google app password. Generate one at myaccount.google.com/apppasswords.">
+                        <field name="vexanext_smtp_password" password="True"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

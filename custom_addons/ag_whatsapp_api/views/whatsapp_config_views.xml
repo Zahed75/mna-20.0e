@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_config_view_form" model="ir.ui.view">
+        <field name="name">ag.whatsapp.config.form</field>
+        <field name="model">ag.whatsapp.config</field>
+        <field name="arch" type="xml">
+            <form string="VexaWP" create="false" delete="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_templates" type="object" class="oe_stat_button" icon="oi_whatsapp">
+                            <field name="template_count" widget="statinfo" string="Templates"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Disabled" bg_color="bg-danger" invisible="enabled"/>
+                    <div class="oe_title">
+                        <h1>VexaWP</h1>
+                    </div>
+                    <group string="SENDING MESSAGES">
+                        <group>
+                            <field name="enabled" widget="boolean_toggle"/>
+                            <field name="app_id" placeholder="e.g. 123456789012345"/>
+                            <field name="phone_number_id" placeholder="e.g. 123456789012345"/>
+                            <field name="access_token" password="True" placeholder="e.g. EAAGRTHWRTHE..."/>
+                        </group>
+                        <group>
+                            <field name="app_secret" password="True" placeholder="e.g. 0011223344556677..."/>
+                            <field name="business_account_id" placeholder="e.g. 1119908920630672"/>
+                            <field name="template_name" placeholder="e.g. invoice_ready"/>
+                        </group>
+                    </group>
+                    <div class="mb-4">
+                        <button name="action_test_credentials" type="object" string="Test Credentials"
+                                class="btn btn-primary" icon="oi_whatsapp"/>
+                        <button name="action_sync_templates" type="object" string="Connect Chat &amp; Sync Templates"
+                                class="btn btn-secondary ms-2" icon="refresh"/>
+                    </div>
+                    <group string="RECEIVING MESSAGES">
+                        <group>
+                            <field name="callback_url" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="verify_token"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Incoming messages arrive in <b>Chats</b>, where you can reply. Meta sends them to
+                        vexanext.com, which forwards them to the Callback URL above, so nothing needs to
+                        change in Meta Business Suite.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_whatsapp_config" model="ir.actions.act_window">
+        <field name="name">Configuration</field>
+        <field name="res_model">ag.whatsapp.config</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="whatsapp_config_default"/>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Configure your Meta WhatsApp Business API credentials.</p>
+        </field>
+    </record>
+</odoo>

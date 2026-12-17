@@ -1,0 +1,8 @@
+# Production secrets — never commit these
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+__pycache__/
+*.pyc
