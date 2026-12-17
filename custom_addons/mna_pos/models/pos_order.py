@@ -65,10 +65,20 @@ class PosOrder(models.Model):
         override_id = order.get('mna_credit_override_id')
         amount_total = order.get('amount_total', 0)
 
+        def _command_to_vals(cmd):
+            if isinstance(cmd, (list, tuple)):
+                if len(cmd) == 3:
+                    return cmd[2] or {}
+                return None
+            return cmd
+
         # Credit validation
         credit_payment = False
         for payment in order.get('payment_ids', []):
-            method_name = (payment.get('name') or '').lower()
+            payment_data = _command_to_vals(payment)
+            if not isinstance(payment_data, dict):
+                continue
+            method_name = (payment_data.get('name') or '').lower()
             if 'credit' in method_name or 'account' in method_name:
                 credit_payment = True
                 break
@@ -79,7 +89,9 @@ class PosOrder(models.Model):
 
         # Lot validation
         for line in order.get('lines', []):
-            line_data = line[2] if isinstance(line, (list, tuple)) and len(line) > 2 else line
+            line_data = _command_to_vals(line)
+            if not isinstance(line_data, dict):
+                continue
             lot_id = line_data.get('mna_lot_id')
             product_id = line_data.get('product_id')
             qty = line_data.get('qty', 0)
