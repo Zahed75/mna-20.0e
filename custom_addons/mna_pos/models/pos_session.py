@@ -1,12 +1,12 @@
-from odoo import models
+from odoo import api, models
 
 
 class PosSession(models.Model):
     _inherit = 'pos.session'
 
+    @api.model
     def _load_pos_data_models(self, config):
-        result = super()._load_pos_data_models(config)
-        # Ensure stock.lot is available in POS data for batch selection.
-        if 'stock.lot' not in result:
-            result.append('stock.lot')
-        return result
+        models = super()._load_pos_data_models(config)
+        if 'stock.lot' not in models:
+            models.append('stock.lot')
+        return models
