@@ -7,11 +7,10 @@ class ResPartner(models.Model):
 
     @api.depends('mna_credit_limit')
     def _compute_mna_credit_exposure(self):
-        # Placeholder dependency; actual exposure is recomputed through the
-        # methods below per company and currency.
         for partner in self:
-            partner.mna_credit_exposure = 0.0
-            partner.mna_available_credit = partner.mna_credit_limit
+            exposure = partner._mna_compute_credit_exposure(partner.env.company)
+            partner.mna_credit_exposure = exposure
+            partner.mna_available_credit = partner.mna_credit_limit - exposure
 
     def _mna_compute_credit_exposure(self, company, currency=None):
         """Return exposure in company currency for the given company."""
@@ -62,7 +61,7 @@ class ResPartner(models.Model):
         projected = exposure + additional_amount
         blocked = False
         reason = ''
-        if self.mna_credit_limit > 0 and float_utils.float_compare(
+        if float_utils.float_compare(
             projected, self.mna_credit_limit, precision_rounding=company.currency_id.rounding
         ) > 0:
             blocked = True
