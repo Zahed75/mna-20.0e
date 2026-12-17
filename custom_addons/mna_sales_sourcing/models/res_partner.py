@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.tools import float_utils
 
 
@@ -52,6 +52,20 @@ class ResPartner(models.Model):
 
         return currency.round(exposure)
 
+    def _mna_has_overdue_invoices(self, company):
+        """Return True if the partner has posted, unpaid customer invoices past due date."""
+        self.ensure_one()
+        today = fields.Date.context_today(self)
+        domain = [
+            ('partner_id', '=', self.id),
+            ('move_type', '=', 'out_invoice'),
+            ('state', '=', 'posted'),
+            ('company_id', '=', company.id),
+            ('invoice_date_due', '<', today),
+            ('payment_state', 'in', ('not_paid', 'partial')),
+        ]
+        return bool(self.env['account.move'].sudo().search_count(domain, limit=1))
+
     def mna_get_credit_status(self, company=None, additional_amount=0.0):
         """Return dict with exposure, available credit, and block reason."""
         self.ensure_one()
@@ -61,7 +75,11 @@ class ResPartner(models.Model):
         projected = exposure + additional_amount
         blocked = False
         reason = ''
-        if float_utils.float_compare(
+
+        if self._mna_has_overdue_invoices(company):
+            blocked = True
+            reason = _("Customer has overdue invoices. Credit sales are blocked.")
+        elif float_utils.float_compare(
             projected, self.mna_credit_limit, precision_rounding=company.currency_id.rounding
         ) > 0:
             blocked = True

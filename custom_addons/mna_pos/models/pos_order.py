@@ -47,6 +47,9 @@ class PosOrder(models.Model):
             if override_id:
                 override = self.env['mna.credit.override'].sudo().browse(override_id)
                 if override.exists() and override.state == 'approved' and override.amount >= amount:
+                    # Only authorized approvers may apply an override.
+                    if not self.env.user.has_group('mna_base.group_mna_credit_override'):
+                        return {'blocked': True, 'reason': _('Unauthorized cashier: a credit override approver is required.')}
                     return {'blocked': False, 'reason': ''}
             if config.mna_credit_mode == 'manager_approval':
                 return {'blocked': True, 'reason': status['reason'] + _(' A manager credit override is required.')}
