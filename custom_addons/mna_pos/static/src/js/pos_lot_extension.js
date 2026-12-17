@@ -5,6 +5,7 @@ import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { _t } from "@web/core/l10n/translation";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { SelectionPopup } from "@point_of_sale/app/components/popups/selection_popup/selection_popup";
@@ -51,11 +52,20 @@ patch(Orderline.prototype, {
     },
 });
 
+patch(PosStore.prototype, {
+    async handleOrderLineConfiguration(order, values, code, vals, options, configure) {
+        // Bypass the standard lot/serial popup for MNA batch-managed products.
+        // The cashier assigns a batch via barcode scan or the Select Batch button.
+        if (values.product_tmpl_id.isTracked()) {
+            return {};
+        }
+        return super.handleOrderLineConfiguration(...arguments);
+    },
+});
+
 patch(ProductScreen.prototype, {
     async _barcodeProductAction(code) {
-        console.log("MNA _barcodeProductAction", code);
         const lot = this._mnaFindLotByBarcode(code.base_code);
-        console.log("MNA lot found", lot);
         if (lot) {
             const product = lot.product_id;
             if (!product) {
@@ -63,15 +73,13 @@ patch(ProductScreen.prototype, {
                 return;
             }
             if (!(await this.pos.canAddProductToCurrentOrder(product.product_tmpl_id))) {
-                console.log("MNA cannot add product");
                 return;
             }
             const line = await this.pos.addLineToCurrentOrder(
                 { product_id: product, product_tmpl_id: product.product_tmpl_id, mna_lot_id: lot },
                 { code },
-                product.needToConfigure()
+                false
             );
-            console.log("MNA line", line);
             if (line) {
                 line.setMnaLot(lot);
                 this.showOptionalProductPopupIfNeeded(product);
@@ -88,6 +96,27 @@ patch(ProductScreen.prototype, {
         }
         const lots = this.pos.models["stock.lot"].getAll();
         return lots.find((lot) => lot.mna_batch_barcode === barcode);
+    },
+
+    async addProductToOrder(product) {
+        const isTracked = product.isTracked?.();
+        // Add tracked products without the standard lot popup so the cashier
+        // can assign a batch afterwards through the Select Batch button.
+        const configure = isTracked ? false : undefined;
+        const line = await this.pos.addLineToCurrentOrder(
+            { product_tmpl_id: product },
+            {},
+            configure
+        );
+        if (line) {
+            if (isTracked) {
+                this.currentOrder.selectOrderline(line);
+                await this._mnaSelectLotForSelectedLine();
+            } else {
+                this.showOptionalProductPopupIfNeeded(product);
+            }
+        }
+        return line;
     },
 
     async _mnaSelectLotForSelectedLine() {
