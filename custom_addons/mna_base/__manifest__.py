@@ -7,7 +7,7 @@
     'depends': ['base', 'contacts', 'mail'],
     'data': [
         'security/mna_security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/mna_kyc_sequence.xml',
         'views/res_partner_views.xml',
         'views/mna_kyc_document_views.xml',
@@ -19,5 +19,6 @@
     'installable': True,
     'application': False,
     'auto_install': False,
+    'author': 'MNA',
     'license': 'LGPL-3',
 }

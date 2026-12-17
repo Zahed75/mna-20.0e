@@ -10,7 +10,7 @@
                 <field name="mna_credit_override_id"/>
                 <field name="mna_is_credit_sale"/>
             </field>
-            <xpath expr="//field[@name='lines']/tree/field[@name='full_product_name']" position="after">
+            <xpath expr="//field[@name='lines']/list/field[@name='full_product_name']" position="after">
                 <field name="mna_lot_id"/>
             </xpath>
         </field>

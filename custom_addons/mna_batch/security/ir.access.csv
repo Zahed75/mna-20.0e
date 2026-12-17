@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation
+access_mna_batch_sequence_user,MNA Batch Sequence User,model_mna_batch_sequence,mna_base.group_mna_operations_user,cr
+access_mna_batch_sequence_manager,MNA Batch Sequence Manager,model_mna_batch_sequence,mna_base.group_mna_operations_manager,crud

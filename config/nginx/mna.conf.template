@@ -1,5 +1,5 @@
 # MNA Odoo 20 reverse proxy configuration for aaPanel Nginx
-# Place in /www/server/panel/vhost/nginx/mna.syscomatic.conf
+# Place in /www/server/panel/vhost/nginx/mna.mna.ovaloop.tech.conf
 # Run `nginx -t` and reload Nginx after any change.
 
 upstream mna_odoo_http {
@@ -13,17 +13,17 @@ upstream mna_odoo_longpoll {
 # Redirect HTTP to HTTPS
 server {
     listen 80;
-    server_name ${MNA_HOST:-mna.syscomatic.io} ${MNA_DEMO_HOST:-demo.mna.syscomatic.io};
+    server_name ${MNA_HOST:-mna.ovaloop.tech} ${MNA_DEMO_HOST:-demo.mna.ovaloop.tech};
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name ${MNA_HOST:-mna.syscomatic.io};
+    server_name ${MNA_HOST:-mna.ovaloop.tech};
 
     # SSL certificates managed by aaPanel / Let's Encrypt
-    ssl_certificate /www/server/panel/vhost/cert/${MNA_HOST:-mna.syscomatic.io}/fullchain.pem;
-    ssl_certificate_key /www/server/panel/vhost/cert/${MNA_HOST:-mna.syscomatic.io}/privkey.pem;
+    ssl_certificate /www/server/panel/vhost/cert/${MNA_HOST:-mna.ovaloop.tech}/fullchain.pem;
+    ssl_certificate_key /www/server/panel/vhost/cert/${MNA_HOST:-mna.ovaloop.tech}/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
     ssl_prefer_server_ciphers on;
@@ -90,6 +90,6 @@ server {
 # Optional demo host (requires DNS + SSL cert)
 # server {
 #     listen 443 ssl http2;
-#     server_name demo.mna.syscomatic.io;
+#     server_name demo.mna.ovaloop.tech;
 #     # ... same proxy config, pointing at the demo Odoo instance or dbfilter ...
 # }

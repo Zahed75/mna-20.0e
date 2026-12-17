@@ -42,7 +42,7 @@ docker compose -f docker-compose.production.yml exec odoo \
 ## Important notices
 
 - **Enterprise source licensing**: Enterprise addons are present in `odoo/addons/`. The remote repository is currently public. Make the repository private or remove Enterprise source before any public release.
-- **Server access**: SSH to `mna.syscomatic.io` is unreachable from this development environment. Deployment and runtime verification require restored access.
+- **Server access**: SSH to `mna.ovaloop.tech` is unreachable from this development environment. Deployment and runtime verification require restored access.
 - **Local runtime**: This macOS environment has Python 3.15.2 (outside Odoo 20 supported range) and no Docker daemon. Local Odoo execution is not possible; use the Docker stack on the VPS.
 - **Study module removed in Docker image**: `custom_addons/db_expiry_guard` is excluded from the Docker image build because it blocks the publisher warranty ping required for licensed production use.
 

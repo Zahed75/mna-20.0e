@@ -10,7 +10,7 @@
         'account',
     ],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/pos_config_views.xml',
         'views/pos_order_views.xml',
         'reports/pos_receipt_templates.xml',
@@ -20,10 +20,12 @@
             'mna_pos/static/src/js/pos_lot_extension.js',
             'mna_pos/static/src/js/payment_validation.js',
             'mna_pos/static/src/scss/pos.scss',
+            'mna_pos/static/src/xml/mna_pos_templates.xml',
         ],
     },
     'installable': True,
     'application': False,
     'auto_install': False,
+    'author': 'MNA',
     'license': 'LGPL-3',
 }

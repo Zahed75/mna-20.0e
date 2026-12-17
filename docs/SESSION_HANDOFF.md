@@ -15,7 +15,7 @@ Commit at start: `5858538bd`
 
 ## What is blocked
 
-- **SSH/VPS access**: `mna.syscomatic.io` port 22 is unreachable from this environment. Deployment and runtime verification cannot proceed without a jump host, VPN, alternative port, or server-side firewall rule.
+- **SSH/VPS access**: `mna.ovaloop.tech` port 22 is unreachable from this environment. Deployment and runtime verification cannot proceed without a jump host, VPN, alternative port, or server-side firewall rule.
 - **Local runtime**: No Docker; Python 3.15.2 incompatible with Odoo 20.
 
 ## What to do next
@@ -26,7 +26,7 @@ Commit at start: `5858538bd`
 4. Create databases and install base + MNA modules.
 5. Run `scripts/seed_demo.py` against `mna_demo`.
 6. Configure aaPanel Nginx from `config/nginx/mna.conf.template`.
-7. Run browser tests against `https://mna.syscomatic.io`.
+7. Run browser tests against `https://mna.ovaloop.tech`.
 
 ## Files modified / created
 

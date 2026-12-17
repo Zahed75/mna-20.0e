@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Show batch info on order lines -->
+    <t t-name="mna_pos.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('info-list')]" position="inside">
+            <li t-if="vals.mnaLotName" class="mna-lot-name">
+                <i class="oi oi-fw" data-icon="qr_code_2" role="img" aria-label="Batch"/>
+                Batch: <t t-out="vals.mnaLotName"/>
+                <small t-if="vals.mnaLotAvailable > 0" class="text-muted ms-1">
+                    (Avail: <t t-out="vals.mnaLotAvailable"/>)
+                </small>
+            </li>
+        </xpath>
+    </t>
+
+    <!-- Add Select Batch button to control buttons -->
+    <t t-name="mna_pos.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='this.props.showRemainingButtons']/div[hasclass('control-buttons')]" position="inside">
+            <t t-call="point_of_sale.controlButton"
+                t-if="this.currentOrder?.getSelectedOrderline()?.product_id?.tracking === 'lot'"
+                icon="qr_code_2"
+                btnText.translate="Select Batch"
+                btnClasses="'btn-secondary '"
+                onClick="() => this._mnaSelectLotForSelectedLine()">
+            </t>
+        </xpath>
+    </t>
+</templates>

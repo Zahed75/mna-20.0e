@@ -5,7 +5,7 @@ Date: 2026-12-17
 ## Validation Environment
 
 - Local machine: macOS, Python 3.15.2 (incompatible with Odoo 20), Docker daemon absent.
-- Target server: `mna.syscomatic.io` (Cloudflare fronted; SSH unreachable from this environment).
+- Target server: `mna.ovaloop.tech` (Cloudflare fronted; SSH unreachable from this environment).
 
 ## Checks Performed
 

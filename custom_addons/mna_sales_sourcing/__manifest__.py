@@ -6,11 +6,12 @@
     'summary': 'MNA mixed fulfilment, dropship acceptance, and customer credit control.',
     'depends': ['mna_costing', 'sale_stock', 'stock_dropshipping'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/mna_credit_override_sequence.xml',
     ],
     'installable': True,
     'application': False,
     'auto_install': False,
+    'author': 'MNA',
     'license': 'LGPL-3',
 }

@@ -40,6 +40,6 @@ else
 fi
 
 echo "--- DNS resolution ---"
-getent hosts mna.syscomatic.io || nslookup mna.syscomatic.io || true
+getent hosts mna.ovaloop.tech || nslookup mna.ovaloop.tech || true
 
 echo "Preflight complete."

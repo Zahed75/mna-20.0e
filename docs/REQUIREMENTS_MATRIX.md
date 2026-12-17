@@ -14,9 +14,9 @@ Legend:
 | BRD Requirement | Proposal Task | Register ID | Standard Odoo | Required Configuration | Custom Addon | Model / Field | Test Case | Status |
 |---|---|---|---|---|---|---|---|---|
 | Verify Odoo 20 Enterprise source and licensing | B00 | REG-VER-001 | Odoo 20.0 Community source present in `odoo/`; Enterprise addons present in `odoo/addons/*_enterprise` | Confirm license/subscription with Odoo SA; repo is currently public | N/A | `odoo.release.version_info` | Source version = 20.0.0 FINAL | DONE with risk noted |
-| Inspect Linux VPS / aaPanel | B00 | REG-INF-001 | N/A | SSH access to server IP / hostname | N/A | N/A | Reach `mna.syscomatic.io` via SSH | BLOCKED: port 22 no route from this environment |
+| Inspect Linux VPS / aaPanel | B00 | REG-INF-001 | N/A | SSH access to server IP / hostname | N/A | N/A | Reach `mna.ovaloop.tech` via SSH | BLOCKED: port 22 no route from this environment |
 | Deploy Docker production stack | B01 | REG-INF-002 | Docker + PostgreSQL 16 | `docker-compose.production.yml`, `.env`, `odoo.conf` | N/A | N/A | Containers start, health checks pass | IN_PROGRESS |
-| Configure aaPanel Nginx reverse proxy + SSL | B01 | REG-INF-003 | Nginx on aaPanel | `config/nginx/mna.conf.template` | N/A | N/A | `https://mna.syscomatic.io` reachable | BLOCKED: needs VPS access |
+| Configure aaPanel Nginx reverse proxy + SSL | B01 | REG-INF-003 | Nginx on aaPanel | `config/nginx/mna.conf.template` | N/A | N/A | `https://mna.ovaloop.tech` reachable | BLOCKED: needs VPS access |
 | Separate production / demo / staging DBs | B01 | REG-INF-004 | Odoo multi-database | `dbfilter`, `db_name`, `list_db=False` | N/A | `ir.config_parameter` | Only intended DB served per host | IN_PROGRESS |
 | Backup and restore tested | B01 | REG-INF-005 | `pg_dump`, `pg_restore`, filestore copy | `scripts/backup.sh`, `scripts/restore.sh` | N/A | N/A | Restore to isolated DB succeeds | PENDING |
 | Install Accounting, Sales, Purchase, Inventory, Barcode, POS, Contacts, Project, Analytic, Documents, Sign, Approvals, Employees, Attendances, UAE localization, Landed Costs, Dropshipping | B02 | REG-STD-001 .. REG-STD-016 | Corresponding Odoo 20 Enterprise modules | Company UAE, currency AED, timezone Asia/Dubai, COA from `l10n_ae` | N/A | `res.company`, `account.chart.template`, `stock.warehouse` | Modules install, COA loads | PENDING |
@@ -48,5 +48,5 @@ Legend:
 2. **FigJam ERD access**: No Figma MCP/API access available in this environment. ERD baseline is the schema described in the prompt; PDF not present.
 3. **Eleven Sales Order statuses**: The prompt references "the full operational BRD" may contain 11 SO statuses. Those statuses are not in the supplied scope; not invented.
 4. **Enterprise licensing / public repository**: Enterprise addons are present in `odoo/addons/`. The remote `origin` is a public GitHub repository. This violates Odoo Enterprise licensing and the instruction to keep Enterprise source private. **Action required**: make the repository private or remove Enterprise source before any public release.
-5. **Server access**: SSH port 22 to `mna.syscomatic.io` is unreachable from this environment. Deployment and runtime verification are blocked until authorized access is restored or a jump host/VPN is provided.
+5. **Server access**: SSH port 22 to `mna.ovaloop.tech` is unreachable from this environment. Deployment and runtime verification are blocked until authorized access is restored or a jump host/VPN is provided.
 6. **Local runtime environment**: This macOS machine has Python 3.15.2 (outside Odoo 20 supported 3.12–3.14) and no Docker daemon. Local Odoo execution and Docker builds cannot be verified here.

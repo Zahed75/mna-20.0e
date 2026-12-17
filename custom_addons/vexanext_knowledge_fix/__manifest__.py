@@ -19,5 +19,6 @@
     },
     'installable': True,
     'application': False,
-    'license': 'LGPL-3',
+    'author': 'MNA',
+ 'LGPL-3',
 }

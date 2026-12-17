@@ -42,8 +42,15 @@ def get_or_create(env, model, xml_id, vals):
 
 def seed(env):
     company = env.company
-    if company.currency_id.name != 'AED':
-        _logger.warning('Company currency is not AED. Some demo assumptions may not hold.')
+    # Configure company for UAE demo
+    aed = env.ref('base.AED', raise_if_not_found=False)
+    if aed and company.currency_id != aed:
+        company.currency_id = aed
+        _logger.info('Set company currency to AED')
+    company.country_id = env.ref('base.ae').id
+    company.tz = 'Asia/Dubai'
+    if not company.name or company.name == 'My Company':
+        company.name = 'MNA Trading LLC'
 
     uom_kg = env.ref('uom.product_uom_kgm', raise_if_not_found=False)
     uom_unit = env.ref('uom.product_uom_unit', raise_if_not_found=False)
@@ -51,7 +58,6 @@ def seed(env):
     # Suppliers
     local_supplier = get_or_create(env, 'res.partner', 'supplier_local_fresh', {
         'name': 'Local Fresh Produce LLC',
-        'company_type': 'company',
         'is_company': True,
         'supplier_rank': 1,
         'mna_vendor_code': 'LOC001',
@@ -63,7 +69,6 @@ def seed(env):
 
     import_supplier = get_or_create(env, 'res.partner', 'supplier_import_global', {
         'name': 'Global Produce Imports FZ-LLC',
-        'company_type': 'company',
         'is_company': True,
         'supplier_rank': 1,
         'mna_vendor_code': 'IMP001',
@@ -76,7 +81,6 @@ def seed(env):
     # Customers
     approved_customer = get_or_create(env, 'res.partner', 'customer_wholesale_green', {
         'name': 'Green Mart Wholesale',
-        'company_type': 'company',
         'is_company': True,
         'customer_rank': 1,
         'mna_kyc_status': 'approved',
@@ -88,7 +92,6 @@ def seed(env):
 
     restricted_customer = get_or_create(env, 'res.partner', 'customer_restricted_credit', {
         'name': 'Small Café (Restricted Credit)',
-        'company_type': 'company',
         'is_company': True,
         'customer_rank': 1,
         'mna_kyc_status': 'approved',
@@ -115,6 +118,10 @@ def seed(env):
         ('demo_carrots', 'Carrots', 2.5, 'kg'),
     ]
 
+    pos_categ = get_or_create(env, 'pos.category', 'pos_categ_fresh_produce', {
+        'name': 'Fresh Produce',
+    })
+
     product_records = {}
     for xml_id, name, price, uom_key in products:
         uom = uom_kg if uom_key == 'kg' else uom_unit
@@ -125,9 +132,10 @@ def seed(env):
             'tracking': 'lot',
             'list_price': price,
             'uom_id': uom.id,
-            'uom_po_id': uom.id,
             'purchase_ok': True,
             'sale_ok': True,
+            'available_in_pos': True,
+            'pos_categ_ids': [(6, 0, [pos_categ.id])],
         })
         product_records[xml_id] = product
 
@@ -173,24 +181,73 @@ def seed(env):
     # Validate incoming pickings to simulate GRN
     for po in (po_local, po_import):
         for picking in po.picking_ids.filtered(lambda p: p.picking_type_id.code == 'incoming' and p.state not in ('done', 'cancel')):
-            for move in picking.move_ids_without_package:
+            for move in picking.move_ids:
                 move.quantity = move.product_uom_qty
-                for line in move.move_line_ids:
-                    if not line.lot_id and move.product_id.tracking == 'lot':
-                        # Use the lot generated from the PO line
-                        po_line = po.order_line.filtered(lambda l: l.product_id == move.product_id)[:1]
-                        line.lot_id = po_line.mna_lot_id
+                move.picked = True
+            for line in picking.move_line_ids:
+                if not line.lot_id and line.product_id.tracking == 'lot':
+                    po_line = po.order_line.filtered(lambda l: l.product_id == line.product_id)[:1]
+                    line.lot_id = po_line.mna_lot_id
             picking.button_validate()
             _logger.info('Validated GRN %s', picking.name)
 
     # POS config and payment methods
+    default_pricelist = env['product.pricelist'].search([
+        ('company_id', 'in', [company.id, False]),
+        ('currency_id', '=', company.currency_id.id),
+    ], limit=1)
+    if not default_pricelist:
+        default_pricelist = env['product.pricelist'].create({
+            'name': 'MNA Default Pricelist',
+            'currency_id': company.currency_id.id,
+            'company_id': company.id,
+        })
+        _logger.info('Created default pricelist')
+
     pos_config = env['pos.config'].search([('company_id', '=', company.id)], limit=1)
+    if not pos_config:
+        pos_config = env['pos.config'].create({
+            'name': 'MNA Wholesale Counter',
+            'company_id': company.id,
+            'pricelist_id': default_pricelist.id,
+            'available_pricelist_ids': [(6, 0, [default_pricelist.id])],
+        })
+        _logger.info('Created POS config %s', pos_config.name)
     if pos_config:
         pos_config.mna_scan_lot_required = True
         pos_config.mna_block_depleted = True
         pos_config.mna_require_approved_customer = True
         pos_config.mna_credit_mode = 'manager_approval'
+        pos_config.available_pricelist_ids = [(6, 0, [pos_config.pricelist_id.id])]
+
+        # Add a credit payment method if not present
+        credit_method = env['pos.payment.method'].search([
+            ('name', 'ilike', 'Credit'),
+            ('company_id', '=', company.id),
+        ], limit=1)
+        if not credit_method:
+            receivable_account = env['account.account'].search([
+                ('account_type', '=', 'asset_receivable'),
+            ], limit=1)
+            credit_method = env['pos.payment.method'].create({
+                'name': 'Credit',
+                'type': 'pay_later',
+                'receivable_account_id': receivable_account.id if receivable_account else False,
+                'company_id': company.id,
+            })
+            _logger.info('Created Credit payment method')
+        if credit_method not in pos_config.payment_method_ids:
+            pos_config.payment_method_ids = [(4, credit_method.id)]
         _logger.info('Configured POS config %s', pos_config.name)
+
+    # Open a POS session for demo
+    if pos_config and not pos_config.current_session_id:
+        session = env['pos.session'].create({
+            'config_id': pos_config.id,
+            'user_id': env.ref('base.user_admin').id,
+        })
+        session.set_opening_control(0, '')
+        _logger.info('Opened POS session %s', session.name)
 
     _logger.info('Demo seed complete.')
     return {
@@ -208,7 +265,6 @@ def main():
     args = parser.parse_args()
 
     odoo.tools.config.parse_config(['-c', args.config, '-d', args.database])
-    odoo.service.server.load_server_wide_modules()
     registry = odoo.modules.registry.Registry.new(args.database)
     with registry.cursor() as cr:
         env = api.Environment(cr, SUPERUSER_ID, {})

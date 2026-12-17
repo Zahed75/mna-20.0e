@@ -37,9 +37,10 @@ class StockLot(models.Model):
     mna_qty_wasted = fields.Float(string='Wasted Quantity', default=0.0)
     mna_qty_available = fields.Float(string='Available Quantity', compute='_compute_mna_qty_available', store=True)
 
-    _sql_constraints = [
-        ('mna_batch_barcode_unique', 'unique(mna_batch_barcode)', 'Batch barcode must be unique.'),
-    ]
+    _mna_batch_barcode_unique = models.Constraint(
+        'unique(mna_batch_barcode)',
+        'Batch barcode must be unique.',
+    )
 
     @api.depends('mna_qty_accepted', 'mna_qty_sold', 'mna_qty_wasted')
     def _compute_mna_qty_available(self):

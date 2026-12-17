@@ -7,5 +7,6 @@
     'depends': ['base', 'mail'],
     'application': False,
     'installable': True,
-    'license': 'LGPL-3',
+    'author': 'MNA',
+ 'LGPL-3',
 }

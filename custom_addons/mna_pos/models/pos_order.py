@@ -34,27 +34,26 @@ class PosOrder(models.Model):
         return True
 
     @api.model
-    def _mna_validate_customer_credit(self, partner_id, amount, config_id):
+    def _mna_validate_customer_credit(self, partner_id, amount, config_id, override_id=None):
         partner = self.env['res.partner'].browse(partner_id)
         config = self.env['pos.config'].browse(config_id)
         if config.mna_credit_mode == 'disabled':
             return {'blocked': False, 'reason': ''}
         if not partner.mna_is_pos_eligible:
             return {'blocked': True, 'reason': _('Customer is not POS eligible or KYC not approved.')}
-        exposure = partner.mna_credit_exposure + amount
-        if exposure > partner.mna_credit_limit + 0.01:
-            return {'blocked': True, 'reason': _('Credit limit exceeded. Limit: %s, Exposure after sale: %s.', partner.mna_credit_limit, exposure)}
+        status = partner.mna_get_credit_status(company=config.company_id, additional_amount=amount)
+        if status['blocked']:
+            if override_id:
+                override = self.env['mna.credit.override'].sudo().browse(override_id)
+                if override.exists() and override.state == 'approved' and override.amount >= amount:
+                    return {'blocked': False, 'reason': ''}
+            if config.mna_credit_mode == 'manager_approval':
+                return {'blocked': True, 'reason': status['reason'] + _(' A manager credit override is required.')}
+            return {'blocked': True, 'reason': status['reason']}
         return {'blocked': False, 'reason': ''}
 
     @api.model
-    def _load_pos_data_fields(self, config):
-        fields = super()._load_pos_data_fields(config)
-        fields.extend(['mna_exposure_at_sale', 'mna_credit_override_id', 'mna_is_credit_sale'])
-        return fields
-
-    @api.model
     def _process_order(self, order, existing_order):
-        # Validate batch and credit constraints before the order is persisted.
         self._mna_validate_pos_ui_order(order)
         return super()._process_order(order, existing_order)
 
@@ -63,17 +62,18 @@ class PosOrder(models.Model):
         config = self.env['pos.config'].browse(order.get('config_id'))
         company_id = order.get('company_id', self.env.company.id)
         partner_id = order.get('partner_id')
+        override_id = order.get('mna_credit_override_id')
+        amount_total = order.get('amount_total', 0)
 
         # Credit validation
         credit_payment = False
-        amount_total = order.get('amount_total', 0)
         for payment in order.get('payment_ids', []):
             method_name = (payment.get('name') or '').lower()
             if 'credit' in method_name or 'account' in method_name:
                 credit_payment = True
                 break
         if credit_payment and partner_id and config:
-            result = self._mna_validate_customer_credit(partner_id, amount_total, config.id)
+            result = self._mna_validate_customer_credit(partner_id, amount_total, config.id, override_id=override_id)
             if result['blocked']:
                 raise ValidationError(result['reason'])
 
@@ -95,4 +95,14 @@ class PosOrder(models.Model):
         for order in self:
             for line in order.lines.filtered('mna_lot_id'):
                 line.mna_lot_id.mna_qty_sold += line.qty
+        return res
+
+    def write(self, vals):
+        # Track lot consumption for paid orders that do not create an invoice.
+        res = super().write(vals)
+        if vals.get('state') in ('paid', 'done'):
+            for order in self:
+                if not order.account_move:
+                    for line in order.lines.filtered('mna_lot_id'):
+                        line.mna_lot_id.mna_qty_sold += line.qty
         return res

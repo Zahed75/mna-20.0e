@@ -19,9 +19,10 @@ class MnaBatchSequence(models.Model):
     purchase_order_id = fields.Many2one('purchase.order', string='Purchase Order', index=True)
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company, required=True)
 
-    _sql_constraints = [
-        ('mna_batch_sequence_unique', 'unique(name, company_id)', 'Batch sequence must be unique per company.'),
-    ]
+    _mna_batch_sequence_unique = models.Constraint(
+        'unique(name, company_id)',
+        'Batch sequence must be unique per company.',
+    )
 
     @api.model
     def allocate(self, purchase_type, vendor_code, batch_date, purchase_order_id=None, company_id=None):
@@ -34,7 +35,8 @@ class MnaBatchSequence(models.Model):
         existing = self.search([
             ('name', '=like', base_name + '-%'),
             ('company_id', '=', company_id),
-        ], order='sequence desc', limit=1, for_update=True)
+        ], order='sequence desc', limit=1)
+        existing.lock_for_update()
 
         next_seq = (existing.sequence + 1) if existing else 1
         name = f"{base_name}-{next_seq:03d}"

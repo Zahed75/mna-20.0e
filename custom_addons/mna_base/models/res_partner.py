@@ -50,9 +50,10 @@ class ResPartner(models.Model):
         store=False,
     )
 
-    _sql_constraints = [
-        ('mna_vendor_code_unique', 'unique(mna_vendor_code)', 'Vendor code must be unique.'),
-    ]
+    _mna_vendor_code_unique = models.Constraint(
+        'unique(mna_vendor_code)',
+        'Vendor code must be unique.',
+    )
 
     @api.constrains('mna_vendor_code')
     def _check_vendor_code(self):
@@ -79,7 +80,7 @@ class ResPartner(models.Model):
             'name': _('KYC Documents'),
             'type': 'ir.actions.act_window',
             'res_model': 'mna.kyc.document',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': [('partner_id', '=', self.id)],
             'context': {'default_partner_id': self.id},
         }
@@ -94,3 +95,17 @@ class ResPartner(models.Model):
             'target': 'new',
             'context': {'default_partner_id': self.id},
         }
+
+    @api.model
+    def _load_pos_data_fields(self, config):
+        fields = super()._load_pos_data_fields(config) if hasattr(super(), '_load_pos_data_fields') else []
+        fields.extend([
+            'mna_vendor_code',
+            'mna_is_approved_supplier',
+            'mna_kyc_status',
+            'mna_credit_limit',
+            'mna_credit_exposure',
+            'mna_available_credit',
+            'mna_is_pos_eligible',
+        ])
+        return fields

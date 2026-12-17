@@ -1,17 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="action_report_mna_batch_label" model="ir.actions.report">
-        <field name="name">MNA Batch Label</field>
-        <field name="model">stock.lot</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">mna_batch.report_mna_batch_label_document</field>
-        <field name="report_file">mna_batch.report_mna_batch_label_document</field>
-        <field name="print_report_name">'Batch Label - %s' % (object.name)</field>
-        <field name="binding_model_id" ref="stock.model_stock_lot"/>
-        <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="mna_batch.paperformat_mna_batch_label"/>
-    </record>
-
     <record id="paperformat_mna_batch_label" model="report.paperformat">
         <field name="name">MNA Batch Label (80x50 mm)</field>
         <field name="default" eval="False"/>
@@ -26,5 +14,16 @@
         <field name="header_line" eval="False"/>
         <field name="header_spacing">0</field>
         <field name="dpi">203</field>
+    </record>
+
+    <record id="action_report_mna_batch_label" model="ir.actions.report">
+        <field name="name">MNA Batch Label</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mna_batch.report_mna_batch_label_document</field>
+        <field name="print_report_name">'Batch Label - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="mna_batch.paperformat_mna_batch_label"/>
     </record>
 </odoo>

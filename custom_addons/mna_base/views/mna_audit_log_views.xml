@@ -4,7 +4,7 @@
         <field name="name">mna.audit.log.tree</field>
         <field name="model">mna.audit.log</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="timestamp"/>
                 <field name="name"/>
                 <field name="res_model"/>
@@ -12,7 +12,7 @@
                 <field name="action"/>
                 <field name="user_id"/>
                 <field name="company_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 

@@ -23,7 +23,7 @@ class StockPicking(models.Model):
         return res
 
     def _mna_update_batch_receipt(self):
-        for move in self.move_ids_without_package:
+        for move in self.move_ids:
             for line in move.move_line_ids:
                 if line.lot_id:
                     received = line.lot_id.mna_qty_received + line.quantity

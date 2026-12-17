@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation
+access_mna_credit_override_user,MNA Credit Override User,model_mna_credit_override,mna_base.group_mna_sales_user,cr
+access_mna_credit_override_manager,MNA Credit Override Manager,model_mna_credit_override,mna_base.group_mna_sales_manager,crud

@@ -4,12 +4,12 @@
         <field name="name">mna.cancel.reason.tree</field>
         <field name="model">mna.cancel.reason</field>
         <field name="arch" type="xml">
-            <tree editable="bottom">
+            <list editable="bottom">
                 <field name="name"/>
                 <field name="applies_to"/>
                 <field name="company_id"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 

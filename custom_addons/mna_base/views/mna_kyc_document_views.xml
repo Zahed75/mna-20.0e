@@ -4,14 +4,14 @@
         <field name="name">mna.kyc.document.tree</field>
         <field name="model">mna.kyc.document</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="document_type"/>
                 <field name="state"/>
                 <field name="expiry_date"/>
                 <field name="reviewer_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 

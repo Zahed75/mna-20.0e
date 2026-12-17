@@ -46,21 +46,18 @@ RUN printf '#!/usr/bin/env python3\nimport sys; sys.path.insert(0, "/opt/odoo")\
 
 WORKDIR $ODOO_HOME
 
+# Create the source mount point. The Odoo source and custom addons are mounted
+# at runtime via docker-compose volumes; they are not baked into the image.
+# This keeps the image small, makes builds fast, and lets the same image run
+# with different source revisions.
+RUN mkdir -p $ODOO_HOME/odoo $ODOO_HOME/custom_addons && chown -R odoo:odoo $ODOO_HOME
+
 # Install Python deps first so this layer is cached unless requirements change
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the Odoo source and custom addons (with ownership set inline)
-COPY --chown=odoo:odoo . .
-
-# Remove study-only module that blocks Odoo publisher warranty pings.
-# A licensed production instance must phone home; keeping this module would
-# eventually cause the database to be blocked by Odoo.
-RUN rm -rf /opt/odoo/custom_addons/db_expiry_guard
-
-# The real production config is mounted at runtime from ./config/odoo.conf.
-# Do not bake secrets into the image. Use a small entrypoint to fail fast
-# if the operator forgot to mount the config file.
+# The real production config and source are mounted at runtime.
+# Do not bake secrets or Enterprise source into the image.
 COPY --chown=odoo:odoo scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

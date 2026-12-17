@@ -30,7 +30,7 @@ mna_uae_docs
 
 ## Critical blockers
 
-- SSH to `mna.syscomatic.io` is currently unreachable from this environment.
+- SSH to `mna.ovaloop.tech` is currently unreachable from this environment.
 - Docker daemon is not available locally.
 - Python 3.15.2 is installed locally; Odoo 20 supports 3.12–3.14.
 

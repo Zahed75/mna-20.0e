@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <template id="report_mna_pos_receipt" inherit_id="point_of_sale.report_receipt">
-        <xpath expr="//div[hasclass('pos-receipt')]/div[1]" position="after">
-            <t t-if="o.mna_is_credit_sale">
-                <div style="font-weight: bold; text-align: center;">CREDIT SALE</div>
-            </t>
-        </xpath>
-        <xpath expr="//div[hasclass('pos-receipt-order-lines')]" position="inside">
-            <t t-foreach="o.lines" t-as="line">
-                <t t-if="line.mna_lot_id">
-                    <div style="font-size: 80%; padding-left: 1em;">
-                        Batch: <span t-esc="line.mna_lot_id.name"/>
+    <data>
+        <template id="report_mna_pos_orderline_receipt" inherit_id="point_of_sale.pos_orderline_receipt_information">
+            <div name="extra-info" position="inside">
+                <t t-if="line.get('mna_lot_name')">
+                    <div class="text-small mna-lot-name">
+                        Batch: <span t-out="line['mna_lot_name']"/>
                     </div>
                 </t>
-            </t>
-        </xpath>
-    </template>
+            </div>
+        </template>
+
+        <template id="report_mna_pos_receipt_header" inherit_id="point_of_sale.pos_order_receipt_header">
+            <div name="header" position="inside">
+                <t t-if="order.get('mna_is_credit_sale')">
+                    <div class="text-center fw-bold text-large" style="margin: 0.5em 0;">CREDIT SALE</div>
+                </t>
+            </div>
+        </template>
+    </data>
 </odoo>

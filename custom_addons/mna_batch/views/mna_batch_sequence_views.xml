@@ -4,14 +4,14 @@
         <field name="name">mna.batch.sequence.tree</field>
         <field name="model">mna.batch.sequence</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="purchase_type"/>
                 <field name="vendor_code"/>
                 <field name="batch_date"/>
                 <field name="purchase_order_id"/>
                 <field name="company_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 

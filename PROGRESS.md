@@ -33,7 +33,7 @@ Session: B00–B08 kick-off, infrastructure, and core custom modules
 
 | Blocker | Impact | Mitigation |
 |---|---|---|
-| SSH to `mna.syscomatic.io` unreachable | Cannot deploy or inspect server | All configs/scripts prepared; deploy when access restored |
+| SSH to `mna.ovaloop.tech` unreachable | Cannot deploy or inspect server | All configs/scripts prepared; deploy when access restored |
 | No Docker daemon locally | Cannot build image or run containers locally | Use Docker on VPS when accessible |
 | Python 3.15.2 local | Cannot run Odoo locally | Docker Python 3.12; static syntax validation passed |
 | Enterprise source in public repo | Licensing / compliance risk | Flagged for immediate action |
@@ -46,5 +46,5 @@ Session: B00–B08 kick-off, infrastructure, and core custom modules
 4. Install standard ERP modules + UAE localization (B02).
 5. Install MNA modules and run `scripts/seed_demo.py`.
 6. Configure aaPanel Nginx from `config/nginx/mna.conf.template`.
-7. Run browser tests against `https://mna.syscomatic.io`.
+7. Run browser tests against `https://mna.ovaloop.tech`.
 8. Continue B09–B14 after demo.

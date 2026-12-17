@@ -8,7 +8,7 @@
             <field name="date_order" position="after">
                 <field name="mna_purchase_type"/>
             </field>
-            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']" position="after">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="after">
                 <field name="mna_lot_id" readonly="1"/>
                 <field name="mna_batch_required" column_invisible="1"/>
             </xpath>

@@ -47,7 +47,7 @@ Purchase Order → Automatic Batch Generation → Goods Receipt → Batch Barcod
 
 ## Current Blockers
 
-- SSH access to `mna.syscomatic.io` unavailable from this environment.
+- SSH access to `mna.ovaloop.tech` unavailable from this environment.
 - Docker daemon not available on local macOS.
 - Python 3.15.2 installed locally is outside Odoo 20 supported range (3.12–3.14).
 - Enterprise source present in public GitHub repository (licensing risk).

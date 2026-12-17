@@ -11,7 +11,7 @@
         'stock_barcode',
     ],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/mna_batch_sequence.xml',
         'views/stock_lot_views.xml',
         'views/purchase_order_views.xml',
@@ -23,5 +23,6 @@
     'installable': True,
     'application': False,
     'auto_install': False,
+    'author': 'MNA',
     'license': 'LGPL-3',
 }

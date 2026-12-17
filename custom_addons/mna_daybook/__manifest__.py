@@ -9,5 +9,6 @@
     'installable': True,
     'application': False,
     'auto_install': False,
+    'author': 'MNA',
     'license': 'LGPL-3',
 }

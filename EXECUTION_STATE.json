@@ -4,7 +4,7 @@
   "edition": "Enterprise",
   "session_date": "2026-12-17",
   "branch": "main",
-  "commit": "TBD",
+  "commit": "91f6fe719de979decc9153f681013ba97fb735d9",
   "batches_completed": ["B00", "B01", "B03", "B04", "B07", "B08"],
   "batches_in_progress": [],
   "batches_pending": ["B02", "B05", "B06", "B09", "B10", "B11", "B12", "B13", "B14"],
@@ -26,14 +26,14 @@
     "staging": "mna_staging"
   },
   "deployment": {
-    "production_url": "https://mna.syscomatic.io",
+    "production_url": "https://mna.ovaloop.tech",
     "demo_url": null,
     "status": "INFRASTRUCTURE_DEPLOYED",
     "docker_image": null,
     "container_health": "UNKNOWN"
   },
   "blockers": [
-    "SSH to mna.syscomatic.io unreachable from this environment",
+    "SSH to mna.ovaloop.tech unreachable from this environment",
     "No Docker daemon available locally",
     "Local Python 3.15.2 outside Odoo 20 supported range",
     "Enterprise source present in public GitHub repository"

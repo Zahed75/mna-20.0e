@@ -5,8 +5,8 @@ Target: 15–20 minute live walkthrough
 
 ## URLs
 
-- Production (not for demo transactions): `https://mna.syscomatic.io`
-- Demo environment (when DNS/SSL configured): `https://demo.mna.syscomatic.io`
+- Production (not for demo transactions): `https://mna.ovaloop.tech`
+- Demo environment (when DNS/SSL configured): `https://demo.mna.ovaloop.tech`
 
 Demo credentials are stored outside this repository.
 
