@@ -14,12 +14,6 @@ patch(PosOrderline.prototype, {
     setup(vals) {
         super.setup(...arguments);
         this.mna_lot_id = vals.mna_lot_id || false;
-        if (this.mna_lot_id) {
-            this.setPackLotLines({
-                modifiedPackLotLines: {},
-                newPackLotLines: [{ lot_name: this.mna_lot_id.name }],
-            });
-        }
     },
     setMnaLot(lot) {
         this.mna_lot_id = lot || false;
