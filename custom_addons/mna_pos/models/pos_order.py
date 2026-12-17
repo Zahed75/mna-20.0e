@@ -29,7 +29,8 @@ class PosOrder(models.Model):
             raise ValidationError(_('Batch %s belongs to a different company.', lot.name))
         if lot.mna_batch_state in ('cancelled', 'depleted'):
             raise ValidationError(_('Batch %s is cancelled or depleted.', lot.name))
-        if float_compare(quantity, lot.mna_qty_available, precision_rounding=lot.product_id.uom_id.rounding) > 0:
+        precision = self.env['decimal.precision'].precision_get('Product Unit')
+        if float_compare(quantity, lot.mna_qty_available, precision_digits=precision) > 0:
             raise ValidationError(_('Insufficient available stock for batch %s. Available: %s.', lot.name, lot.mna_qty_available))
         return True
 
