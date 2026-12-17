@@ -4,7 +4,7 @@
   "edition": "Enterprise",
   "session_date": "2026-12-17",
   "branch": "main",
-  "commit": "577899e758d3130702b6d2c97d9399c51fbf55a4",
+  "commit": "3f158258602c79c46b8d058cee62a9ba62797f83",
   "batches_completed": ["B00", "B01", "B02", "B03", "B04", "B07", "B08"],
   "batches_in_progress": [],
   "batches_pending": ["B05", "B06", "B09", "B10", "B11", "B12", "B13", "B14"],
@@ -41,7 +41,7 @@
     "unit_tests_passed": 6,
     "browser_tests": 5,
     "browser_tests_passed": 5,
-    "backup_restore_test": "NOT_RUN"
+    "backup_restore_test": "PASS (local backup + restore to mna_demo_restore verified; R2 upload pending credentials)"
   },
   "last_updated": "2026-12-17T23:35:00+06:00"
 }

@@ -29,7 +29,7 @@ Date: 2026-12-17
 | POS receipt print | Browser automation | PASS — Full Receipt iframe rendered with lot, tax, total |
 | Backend lot consumption | `stock_lot` query | PASS — `mna_qty_sold` increased, `mna_qty_available` decreased |
 | Backend stock move lot | `stock_move_line` query | PASS — move line linked to `LP-LOC001-171226-001` |
-| Backup/restore test | `scripts/backup.sh` / R2 upload | BLOCKED — R2 credentials not supplied |
+| Backup/restore test | `scripts/backup.sh` + `scripts/restore.sh` | PASS — local backup created and restored to `mna_demo_restore`; R2 upload pending credentials |
 
 ## Known Issues
 
