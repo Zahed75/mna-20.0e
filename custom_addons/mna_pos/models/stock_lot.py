@@ -11,3 +11,11 @@ class StockLot(models.Model):
             ('company_id', '=', self.env.company.id),
             ('mna_batch_state', 'not in', ('cancelled', 'depleted')),
         ]
+
+    @api.model
+    def _load_pos_data_fields(self, config):
+        fields = super()._load_pos_data_fields(config)
+        for f in ('name', 'product_id', 'mna_batch_barcode', 'mna_qty_available', 'mna_batch_state'):
+            if f not in fields:
+                fields.append(f)
+        return fields
