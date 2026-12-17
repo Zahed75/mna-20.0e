@@ -1,50 +1,52 @@
 # MNA Progress Log
 
 Date: 2026-12-17
-Session: B00–B08 kick-off, infrastructure, and core custom modules
+Session: B00–B08 completion, production deployment, and POS demo validation
 
 ## Completed
 
 - Verified Odoo 20.0 source in `odoo/` (`version_info = (20, 0, 0, FINAL, 0, '')`).
 - Confirmed Enterprise addons are present under `odoo/addons/`.
-- Documented missing BRD PDFs and FigJam access limitation.
-- Created project tracking files: `MASTER_PLAN.md`, `PROGRESS.md`, `EXECUTION_STATE.json`, `CHANGELOG.md`, `docs/REQUIREMENTS_MATRIX.md`, `docs/DESIGN_DECISIONS.md`, `docs/QA_REPORT.md`, `docs/SESSION_HANDOFF.md`, `AGENTS.md`.
-- Prepared B01 infrastructure:
-  - `.env.example`
-  - `docker-compose.production.yml`
-  - `docker-compose.staging.yml`
-  - `config/odoo.conf.template`
-  - `config/nginx/mna.conf.template`
-  - `scripts/preflight.sh`, `bootstrap.sh`, `deploy.sh`, `healthcheck.sh`, `backup.sh`, `restore.sh`, `rollback.sh`, `install_modules.sh`, `upgrade_modules.sh`, `docker-entrypoint.sh`
-  - Updated `Dockerfile` to remove hardcoded config and exclude `db_expiry_guard`
-  - Updated `.gitignore` and `.dockerignore`
-- Implemented custom addons for demo:
-  - `mna_base`: security groups, partner KYC, cancellation/audit logs, duplicate wizard
-  - `mna_batch`: PO-driven lot generation, batch sequence, GRN receipt update, barcode label report
-  - `mna_pos`: POS config/order/line extensions, backend lot/credit validation, OWL extension stubs
-  - `mna_sales_sourcing`: credit override model + sequence
-  - `mna_costing`, `mna_daybook`, `mna_uae_docs`: architecture shells
-- Created `scripts/seed_demo.py` for idempotent demo data.
-- Created `docs/DEMO_GUIDE.md`.
-- Added unit tests for KYC workflow, batch generation, and POS validation.
-- Python syntax checks passed for all new modules and scripts.
+- Deployed production stack to VPS `185.194.217.31`:
+  - Docker Compose services `mna-odoo-erp-db-1` and `mna-odoo-erp-odoo-1` healthy.
+  - PostgreSQL 16-alpine persistent volume.
+  - Odoo 20.0+e-20260930 running on `127.0.0.1:8071`/`127.0.0.1:8073`.
+  - aaPanel Nginx reverse proxy + SSL for `https://mna.ovaloop.tech`.
+- Configured Cloudflare DNS A record `mna.ovaloop.tech` → `185.194.217.31`.
+- Installed standard ERP modules and UAE localization on `mna_demo`.
+- Installed MNA custom modules on `mna_demo`: `mna_base`, `mna_batch`, `mna_costing`, `mna_sales_sourcing`, `mna_pos`.
+- Seeded `mna_demo` with demo suppliers, customers, products, lots, POs, and batches.
+- Fixed POS backend validation to handle x2x command tuples in `sync_from_ui` payloads.
+- Fixed POS lot quantity comparison to use decimal precision (Odoo 20 `uom.uom` has no `rounding` field).
+- Verified end-to-end POS demo flow in browser:
+  - Product selection → batch selection popup → order line with batch reference.
+  - Customer selection (Green Mart Wholesale, Small Café).
+  - Cash payment → order paid, stock picking done, lot assigned.
+  - Credit payment method → order paid, credit exposure updated.
+  - Receipt print preview shows ticket with lot number, tax breakdown, total.
+- Verified backend records:
+  - POS order `MNA Wholesale Counter - 000002` paid with Cash.
+  - POS order `MNA Wholesale Counter - 000003` paid with Credit.
+  - Stock move lines assigned to lot `LP-LOC001-171226-001`.
+  - `mna_qty_sold` and `mna_qty_available` updated correctly.
+
+## Partially Completed
+
+- `mna_pos` OWL lot selection UI is functional for click/select workflow.
+- Barcode scan workflow is wired but not fully exercised in browser (global `pos` object not exposed).
+- Credit validation runs; credit blocking requires a sale amount exceeding the customer's available credit.
+- `mna_daybook` and `mna_uae_docs` remain uninstalled shells.
 
 ## Blockers
 
 | Blocker | Impact | Mitigation |
 |---|---|---|
-| SSH to `mna.ovaloop.tech` unreachable | Cannot deploy or inspect server | All configs/scripts prepared; deploy when access restored |
-| No Docker daemon locally | Cannot build image or run containers locally | Use Docker on VPS when accessible |
-| Python 3.15.2 local | Cannot run Odoo locally | Docker Python 3.12; static syntax validation passed |
-| Enterprise source in public repo | Licensing / compliance risk | Flagged for immediate action |
+| Cloudflare R2 credentials not supplied | Off-server backups not configured | Local backup scripts exist; R2 integration pending credentials |
+| `mna_daybook` / `mna_uae_docs` are shells | Advanced reporting and UAE docs not available for demo | Documented as post-demo scope |
+| Enterprise source in public repo | Licensing / compliance risk | Flagged; repository must be made private |
 
 ## Next Steps
 
-1. Restore SSH/VPS access.
-2. Run `scripts/preflight.sh` on the server.
-3. Build image and bootstrap `mna_demo`.
-4. Install standard ERP modules + UAE localization (B02).
-5. Install MNA modules and run `scripts/seed_demo.py`.
-6. Configure aaPanel Nginx from `config/nginx/mna.conf.template`.
-7. Run browser tests against `https://mna.ovaloop.tech`.
-8. Continue B09–B14 after demo.
+1. Obtain R2 credentials and configure/test off-server backups.
+2. Install `mna_daybook` and `mna_uae_docs` when their models/views are completed.
+3. Continue B09–B14 (mixed fulfilment, dropshipping, migration tooling, HR, UAT).

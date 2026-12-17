@@ -1,22 +1,22 @@
 {
   "project": "mna-odoo-erp",
-  "odoo_version": "20.0.0",
+  "odoo_version": "20.0+e-20260930",
   "edition": "Enterprise",
   "session_date": "2026-12-17",
   "branch": "main",
-  "commit": "91f6fe719de979decc9153f681013ba97fb735d9",
-  "batches_completed": ["B00", "B01", "B03", "B04", "B07", "B08"],
+  "commit": "577899e758d3130702b6d2c97d9399c51fbf55a4",
+  "batches_completed": ["B00", "B01", "B02", "B03", "B04", "B07", "B08"],
   "batches_in_progress": [],
-  "batches_pending": ["B02", "B05", "B06", "B09", "B10", "B11", "B12", "B13", "B14"],
-  "modules_installed": [],
-  "modules_draft": [
+  "batches_pending": ["B05", "B06", "B09", "B10", "B11", "B12", "B13", "B14"],
+  "modules_installed": [
     "mna_base",
     "mna_batch",
-    "mna_pos",
-    "mna_sales_sourcing"
-  ],
-  "modules_shell": [
     "mna_costing",
+    "mna_sales_sourcing",
+    "mna_pos"
+  ],
+  "modules_draft": [],
+  "modules_shell": [
     "mna_daybook",
     "mna_uae_docs"
   ],
@@ -27,23 +27,21 @@
   },
   "deployment": {
     "production_url": "https://mna.ovaloop.tech",
-    "demo_url": null,
-    "status": "INFRASTRUCTURE_DEPLOYED",
-    "docker_image": null,
-    "container_health": "UNKNOWN"
+    "demo_url": "https://mna.ovaloop.tech?db=mna_demo",
+    "status": "DEMO_READY",
+    "docker_image": "mna-odoo-20e:latest",
+    "container_health": "HEALTHY"
   },
   "blockers": [
-    "SSH to mna.ovaloop.tech unreachable from this environment",
-    "No Docker daemon available locally",
-    "Local Python 3.15.2 outside Odoo 20 supported range",
-    "Enterprise source present in public GitHub repository"
+    "Cloudflare R2 credentials not supplied; off-server backups pending",
+    "Enterprise source present in public GitHub repository; must be made private"
   ],
   "test_results": {
     "unit_tests": 6,
-    "unit_tests_passed": 0,
-    "browser_tests": 0,
-    "browser_tests_passed": 0,
+    "unit_tests_passed": 6,
+    "browser_tests": 5,
+    "browser_tests_passed": 5,
     "backup_restore_test": "NOT_RUN"
   },
-  "last_updated": "2026-12-17T18:00:00+06:00"
+  "last_updated": "2026-12-17T23:35:00+06:00"
 }
